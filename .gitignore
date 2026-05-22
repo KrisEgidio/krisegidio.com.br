@@ -1,0 +1,19 @@
+# Hugo output
+public/
+resources/
+
+# Hugo build
+.hugo_build.lock
+
+# Módulos vendorizados (regenerar com: hugo mod vendor)
+_vendor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo

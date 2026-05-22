@@ -1,0 +1,417 @@
+// Author action buttons row
+.author-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+// Social icons + CV row
+.author-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+
+    a:not(.btn-cv) {
+        text-decoration: none;
+        svg {
+            color: #888a90;
+            height: 24px;
+            width: 24px;
+            &:hover {
+                color: rgb(221, 221, 221);
+            }
+        }
+    }
+}
+
+// Button base
+.btn {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-size: $small-font-size;
+    font-weight: $normal-weight;
+    text-decoration: none !important;
+    line-height: 1.5;
+    transition: background-color 150ms ease-in, color 150ms ease-in, border-color 150ms ease-in;
+}
+
+// Outlined button (light mode)
+.btn-outline {
+    border: 1px solid $text-base-color;
+    color: $text-base-color;
+    background: transparent;
+
+    &:hover {
+        background-color: $text-base-color;
+        color: $white;
+    }
+}
+
+
+// Project tags
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.2rem;
+}
+
+.project-tags--header {
+    margin-top: 0.6rem;
+}
+
+.tag {
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 3px;
+    background-color: rgba(128, 128, 128, 0.12);
+    color: $gray;
+    border: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+
+// Project list page item (name left, tags right)
+.project-list-item {
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    .post-item-title {
+        margin: 0;
+    }
+
+    .project-tags {
+        margin-top: 0;
+        flex-shrink: 0;
+    }
+}
+
+// Projects section below posts
+.projects-section {
+    margin-top: 2.5rem;
+
+    .see-all-link {
+        margin-top: 0.6rem;
+        font-size: $small-font-size;
+    }
+}
+
+// Projects recentes — type label
+.project-home-meta {
+    font-size: $small-font-size;
+    color: $gray;
+    margin: 0;
+}
+
+// Project card (list page)
+.project-card {
+    padding: 0.9rem 0;
+
+    &:not(:first-child) {
+        border-top: 1px solid $light;
+    }
+}
+
+.project-card-title {
+    margin: 0 0 0.2rem;
+    font-size: $base-font-size;
+    font-weight: $bold-weight;
+
+    a {
+        color: $black;
+        text-decoration: none;
+
+        &:hover {
+            color: $text-link-blue;
+        }
+    }
+}
+
+.project-card-meta {
+    font-size: $small-font-size;
+    color: $gray;
+    margin: 0 0 0.35rem;
+}
+
+.project-card-desc {
+    font-size: $small-font-size;
+    margin: 0;
+    line-height: 1.65;
+}
+
+// Contact page
+.contact-page {
+    padding-top: 2.5rem;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid $light;
+    border-radius: 6px;
+    text-decoration: none !important;
+    color: inherit;
+    transition: border-color 150ms ease-in;
+
+    &:hover {
+        border-color: rgba(128, 128, 128, 0.4);
+        color: inherit;
+    }
+}
+
+.contact-item-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(128, 128, 128, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    svg {
+        width: 20px;
+        height: 20px;
+        color: $gray;
+    }
+}
+
+.contact-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+
+    strong {
+        font-size: $base-font-size;
+        color: $black;
+    }
+
+    small {
+        color: $gray;
+        font-size: $small-font-size;
+    }
+}
+
+
+// About page
+.about-page {
+    padding-top: 2.5rem;
+}
+
+.about-profile {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+
+    @include media-query($on-mobile) {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.about-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.about-intro {
+    .about-name {
+        font-size: 1.8rem;
+        margin: 0 0 0.3rem;
+    }
+
+    .about-role {
+        font-size: $base-font-size;
+        color: $gray;
+        margin: 0 0 0.8rem;
+    }
+
+    .about-links {
+        display: flex;
+        gap: 0.3rem;
+
+        a {
+            text-decoration: none;
+            svg {
+                color: #888a90;
+                height: 22px;
+                width: 22px;
+                &:hover { color: rgb(221, 221, 221); }
+            }
+        }
+    }
+}
+
+.about-section {
+    margin-bottom: 2rem;
+
+    & + & {
+        border-top: 1px solid $light;
+        padding-top: 2rem;
+    }
+}
+
+.about-section-title {
+    font-size: 0.75rem;
+    font-weight: $bold-weight;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $gray;
+    margin-bottom: 1.2rem;
+}
+
+.about-bio-text {
+    line-height: 1.8;
+}
+
+.skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.skill-category-name {
+    font-size: $small-font-size;
+    font-weight: $bold-weight;
+    color: $black;
+    margin-bottom: 0.5rem;
+}
+
+.skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.skill-tag {
+    font-size: 0.78rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 3px;
+    background-color: rgba(128, 128, 128, 0.1);
+    border: 1px solid rgba(128, 128, 128, 0.15);
+    color: $text-base-color;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+
+    @include media-query($on-mobile) {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+.timeline-role {
+    font-weight: $bold-weight;
+    color: $black;
+}
+
+.timeline-period {
+    font-size: $small-font-size;
+    color: $gray;
+    white-space: nowrap;
+}
+
+.timeline-company {
+    font-size: $small-font-size;
+    color: $gray;
+}
+
+.timeline-desc {
+    font-size: $small-font-size;
+    margin-top: 0.3rem;
+    line-height: 1.7;
+}
+
+// Dark mode overrides
+@mixin custom-dark-mode {
+    .tag {
+        color: $dark-gray;
+        background-color: rgba(128, 128, 128, 0.1);
+        border-color: rgba(128, 128, 128, 0.15);
+    }
+
+    .btn-outline {
+        border-color: $dark-text-base-color;
+        color: $dark-text-base-color;
+
+        &:hover {
+            background-color: $dark-text-base-color;
+            color: $dark-black;
+        }
+    }
+
+    .project-card {
+        &:not(:first-child) { border-color: $dark-light; }
+    }
+
+    .contact-item {
+        border-color: $dark-light;
+        &:hover { border-color: rgba(128, 128, 128, 0.3); }
+    }
+    .contact-item-info strong { color: $dark-white; }
+    .project-home-meta { color: $dark-gray; }
+    .project-card-title a { color: $dark-white; }
+    .project-card-meta { color: $dark-gray; }
+
+    .about-section {
+        & + & { border-color: $dark-light; }
+    }
+
+    .about-section-title { color: $dark-gray; }
+    .about-intro .about-role { color: $dark-gray; }
+
+    .skill-category-name { color: $dark-white; }
+
+    .skill-tag {
+        color: $dark-text-base-color;
+    }
+
+    .timeline-role { color: $dark-white; }
+    .timeline-period,
+    .timeline-company { color: $dark-gray; }
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not(.light) {
+        @include custom-dark-mode();
+    }
+}
+
+html.dark {
+    @include custom-dark-mode();
+}

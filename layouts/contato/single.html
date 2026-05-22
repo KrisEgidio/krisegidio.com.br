@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="wrapper contact-page">
+    <main class="page-content" aria-label="Content">
+        <header class="header">
+            <h1 class="header-title">{{ .Title }}</h1>
+        </header>
+        <div class="contact-list">
+            {{ range .Params.contacts }}
+            <a href="{{ .url }}" class="contact-item" target="_blank" rel="noopener noreferrer me">
+                <span class="contact-item-icon">
+                    {{ partial "svgs/svgs.html" (dict "name" .icon) }}
+                </span>
+                <span class="contact-item-info">
+                    <strong>{{ .label }}</strong>
+                    <small>{{ .description }}</small>
+                </span>
+            </a>
+            {{ end }}
+        </div>
+    </main>
+</div>
+{{ end }}

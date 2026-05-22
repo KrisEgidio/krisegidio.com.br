@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+{{- $defaultColor := .Site.Params.defaultColor | default "auto" -}}
+
+{{- if eq $defaultColor "dark" -}}
+<html lang="{{ .Site.Language.Locale }}" class="dark">
+{{- else if eq $defaultColor "light" -}}
+<html lang="{{ .Site.Language.Locale }}" class="light">
+{{- else -}}
+<html lang="{{ .Site.Language.Locale }}">
+{{- end -}}
+
+{{- partial "head.html" . -}}
+
+<body data-theme="{{ $defaultColor }}" class="notransition">
+    {{- partial "scriptsBodyStart.html" . -}}
+    {{- partial "header.html" . -}}
+    <div class="wrapper">
+        {{ partial "bio" . }}
+        <main aria-label="Content">
+            {{ $pagesToShow := where .Site.RegularPages "Type" "in" site.Params.mainSections }}
+            {{ $posts := $pagesToShow.ByDate.Reverse }}
+            {{ if gt (len $posts) 0 }}
+            <h3 class="posts-item-note" aria-label="Recent Posts">{{ T "home.recent_posts" }}</h3>
+            {{ range first 5 $posts }}
+            {{ partial "postCard" . }}
+            {{ end }}
+            {{ if gt (len $posts) 5 }}
+            <p>
+                {{ range $firstSection := (where .Site.Sections "Section" "in" (first 1 (.Site.Params.mainSections))) }}
+                <a href="{{ $firstSection.Permalink }}">{{ T "home.see_all_posts" }}</a>
+                {{ end }}
+            </p>
+            {{ end }}
+            {{ end }}
+
+            {{ $projects := where .Site.RegularPages "Section" "projetos" }}
+            {{ $projects = $projects.ByDate.Reverse }}
+            {{ if gt (len $projects) 0 }}
+            <div class="projects-section">
+                <h3 class="posts-item-note">Projetos recentes</h3>
+                {{ range first 5 $projects }}
+                <div class="post-item project-home-item">
+                    <div>
+                        <h4 class="post-item-title">
+                            <a href="{{ .Permalink }}">{{ if in .Params.tags "rpa" }}🤖 {{ else if in .Params.tags "código" }}💻 {{ end }}{{ .Title }}</a>
+                        </h4>
+                        {{ with .Params.type_label }}
+                        <p class="project-home-meta">{{ . }}</p>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+                <p class="see-all-link"><a href="/projetos/">Ver todos os projetos →</a></p>
+            </div>
+            {{ end }}
+        </main>
+    </div>
+    {{- partial "footer.html" . -}}
+    {{- partial "scriptsBodyEnd.html" . -}}
+</body>
+
+</html>

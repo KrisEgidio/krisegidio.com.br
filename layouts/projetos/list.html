@@ -1,0 +1,26 @@
+{{- define "main" -}}
+<div class="wrapper list-page">
+    <header class="header">
+        <h1 class="header-title center">{{ .Title }}</h1>
+    </header>
+    <main class="page-content" aria-label="Content">
+        {{ range .Pages.ByDate.Reverse }}
+        <article class="project-card">
+            <h4 class="project-card-title">
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h4>
+            {{ if or .Params.type_label .Params.tags }}
+            <p class="project-card-meta">
+                {{ with .Params.type_label }}<span>{{ . }}</span>{{ end }}
+                {{ if and .Params.type_label .Params.tags }} &nbsp;·&nbsp; {{ end }}
+                {{ with .Params.tags }}<span>{{ delimit . ", " }}</span>{{ end }}
+            </p>
+            {{ end }}
+            {{ with .Description }}
+            <p class="project-card-desc">{{ . }}</p>
+            {{ end }}
+        </article>
+        {{ end }}
+    </main>
+</div>
+{{- end -}}
