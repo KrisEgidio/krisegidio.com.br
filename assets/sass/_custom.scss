@@ -145,6 +145,30 @@
     line-height: 1.65;
 }
 
+// Extras list (about page)
+.extras-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+
+    li {
+        font-size: $small-font-size;
+        line-height: 1.7;
+        padding-left: 1rem;
+        position: relative;
+
+        &::before {
+            content: "–";
+            position: absolute;
+            left: 0;
+            color: $gray;
+        }
+    }
+}
+
 // Contact page
 .contact-page {
     padding-top: 2.5rem;

@@ -1,5 +1,5 @@
 baseURL = 'https://kris.dev.br/'
-locale = 'pt-br'
+locale = 'pt-BR'
 title = 'kris.egidio'
 
 [module]
@@ -19,9 +19,9 @@ url = "https://www.linkedin.com/in/kris-egidio/"
 #name = "Rss"
 #url = "/index.xml"
 
-[[params.socialIcons]]
-name = "cv"
-url = "/resume/"
+#[[params.socialIcons]]
+#name = "cv"
+#url = "/resume/"
 
 [markup]
   [markup.highlight]

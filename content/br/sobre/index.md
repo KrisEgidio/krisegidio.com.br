@@ -2,33 +2,60 @@
 title: "Sobre"
 photo: "kris.jpg"
 role: "Desenvolvedora de Software & Automação"
-bio: "Sou desenvolvedora de software com foco em automação de processos e criação de soluções que eliminam trabalho repetitivo. Gosto de transformar problemas complexos em ferramentas simples e eficientes — se uma tarefa pode ser automatizada, eu automatizo."
+bio: "Desenvolvedora com foco em automação e sistemas back-end, atuando no setor fiscal e contábil desde 2019. Ao longo da carreira, construí e mantive plataformas que orquestram robôs em produção, integrei sistemas com ERPs e participei de projetos do MVP à entrega. Também faço parte da **RPA Insiders**, comunidade onde compartilho conteúdo sobre automação e boas práticas."
 
 skills:
-  - category: "Linguagens"
-    items: ["Python", "JavaScript", "SQL", "Bash"]
-  - category: "Automação & RPA"
-    items: ["UiPath", "Power Automate", "Selenium", "Playwright"]
-  - category: "Ferramentas"
-    items: ["Git", "Docker", "Linux", "VS Code"]
-  - category: "Dados"
-    items: ["Pandas", "PostgreSQL", "Excel Avançado"]
-
-experience:
-  - role: "Desenvolvedora de Automação"
-    company: "Empresa XYZ"
-    period: "2024 – presente"
-    description: "Desenvolvimento e manutenção de bots RPA para otimização de processos internos, reduzindo tempo de execução manual em até 90%."
-  - role: "Desenvolvedora Junior"
-    company: "Empresa ABC"
-    period: "2022 – 2024"
-    description: "Desenvolvimento de scripts de automação e integração de sistemas via APIs REST."
+  - PHP 8.x
+  - Python
+  - JavaScript
+  - Laravel
+  - Livewire
+  - Node.js
+  - Vue.js
+  - REST API
+  - MySQL
+  - PostgreSQL
+  - Redis
+  - Git
+  - Docker
+  - Linux / Ubuntu
+  - CI/CD
+  - UiPath
+  - Power Automate
+  - Selenium
+  - n8n
+  - LGPD
 
 education:
+  - degree: "Pós-Graduação em Engenharia de Software"
+    institution: "PUC Minas"
+    year: "Em andamento"
   - degree: "Análise e Desenvolvimento de Sistemas"
-    institution: "Faculdade de Tecnologia"
-    year: "2023"
-  - degree: "Certificação RPA Developer"
-    institution: "UiPath Academy"
+    institution: "Impacta"
     year: "2024"
+  - degree: "RPA Developer Advanced"
+    institution: "UiPath Academy"
+    year: "2021"
+
+experience:
+  - role: "Analista de Desenvolvimento Pleno"
+    company: "FIOTEC — Fundação de Apoio à Fiocruz"
+    period: "2025 – presente"
+    description: "Sustentação e desenvolvimento de novas funcionalidades no sistema web de gestão estratégica da Fiocruz, atuando no backend e em integrações com sistemas institucionais."
+  - role: "Desenvolvedora Full Stack"
+    company: "AGILIZZA TECNOLOGIA (ex-BPO INNOVA)"
+    period: "2024 – 2025"
+    description: "Desenvolvimento de plataforma SaaS para orquestração e monitoramento de robôs fiscais e contábeis, do MVP à versão final, com foco em escalabilidade, performance e experiência do usuário."
+  - role: "Analista de Desenvolvimento Back-End II"
+    company: "BPO INNOVA"
+    period: "2021 – 2024"
+    description: "Desenvolvimento e manutenção de aplicações web internas, incluindo o Orquestrador — plataforma centralizada para execução e controle de automações fiscais e contábeis integrada aos ERPs dos clientes."
+  - role: "Assistente RPA"
+    company: "BPO INNOVA"
+    period: "2020 – 2021"
+    description: "Automação de processos fiscais e contábeis, com foco em rotinas complexas como a declaração da DIRF, reduzindo o tempo de execução manual e aumentando a precisão dos processos."
+  - role: "Estagiária"
+    company: "BPO INNOVA"
+    period: "2019 – 2020"
+    description: "Desenvolvimento da primeira versão do sistema web de gestão de timesheet, participando de todas as etapas: levantamento de requisitos, codificação, testes e implantação."
 ---

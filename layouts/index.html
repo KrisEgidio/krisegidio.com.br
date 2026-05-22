@@ -42,7 +42,7 @@
                 <div class="post-item project-home-item">
                     <div>
                         <h4 class="post-item-title">
-                            <a href="{{ .Permalink }}">{{ if in .Params.tags "rpa" }}🤖 {{ else if in .Params.tags "código" }}💻 {{ end }}{{ .Title }}</a>
+                            <a href="{{ .Permalink }}">{{ with .Params.emoji }}{{ . }} {{ end }}{{ .Title }}</a>
                         </h4>
                         {{ with .Params.type_label }}
                         <p class="project-home-meta">{{ . }}</p>

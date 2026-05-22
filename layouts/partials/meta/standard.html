@@ -1,0 +1,38 @@
+<meta charset="utf-8">
+<meta http-equiv="content-type" content="text/html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+{{- $pageTitle := cond .IsHome .Site.Title (printf "%s | %s" .Title .Site.Title) -}}
+
+<title itemprop="name">{{ $pageTitle }}</title>
+<meta name="application-name" content="{{ $pageTitle }}" />
+
+{{/*  Description  */}}
+{{- $description := "" -}}
+{{- if .Params.description -}}
+  {{- $description = trim .Params.description "\n" -}}
+{{- else if .Site.Params.description -}}
+  {{- $description = trim .Site.Params.description "\n" -}}
+{{- end -}}
+<meta name="description" content="{{ $description }}">
+
+{{/*  Language  */}}
+<meta name="language" content="pt-BR" />
+
+{{/*  hreflang alternates  */}}
+{{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" title="{{ .Language.Label }}" />
+{{ end }}
+
+{{/*  OG image  */}}
+{{- $image := "" -}}
+{{- if .Params.image -}}
+  {{- $image = .Params.image -}}
+{{- else if .Site.Params.ogimage -}}
+  {{- $image = .Site.Params.ogimage -}}
+{{- end -}}
+{{- if $image -}}
+<meta itemprop="image" content="{{ $image | absURL }}" />
+<meta property="og:image" content="{{ $image | absURL }}" />
+<meta name="twitter:image" content="{{ $image | absURL }}" />
+{{- end -}}
