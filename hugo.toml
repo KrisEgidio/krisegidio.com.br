@@ -1,4 +1,7 @@
 baseURL = 'https://krisegidio.com.br/'
+
+[taxonomies]
+  category = "categories"
 locale = 'pt-BR'
 title = 'kris.egidio'
 
@@ -61,6 +64,11 @@ url = "https://www.linkedin.com/in/kris-egidio/"
     name = 'Projetos'
     url = '/projetos/'
     weight = 20
+[[Languages.pt-br.menu.main]]
+    pageRef="blog"
+    name = 'Blog'
+    url = '/blog/'
+    weight = 30
 #[[Languages.pt-br.menu.main]]
  #   pageRef="Resume"
   #  name = 'Resume'
@@ -70,13 +78,13 @@ url = "https://www.linkedin.com/in/kris-egidio/"
     pageRef="sobre"
     name = 'Sobre'
     url = '/sobre/'
-    weight = 30
+    weight = 40
 
 [[Languages.pt-br.menu.main]]
     pageRef="contato"
     name = 'Contato'
     url = '/contato/'
-    weight = 40
+    weight = 50
 
 [Languages.pt-br.params]
   sitename = "kris.egidio"
@@ -85,7 +93,7 @@ url = "https://www.linkedin.com/in/kris-egidio/"
   # the default value is set to 'auto'.
   # You can take a look at layouts/index.html for more information.
   description = "Desenvolvedora de software focada em automação, criando soluções para otimizar processos e impulsionar a inovação."
-  mainSections = ['posts']
+  mainSections = ['blog']
   toc = true # set to false to disable table of contents 'globally'
   tocOpen = false # set to true to open table of contents by default
   goToTop = true # set to false to disable 'go to top' button

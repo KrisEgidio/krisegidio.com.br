@@ -1,0 +1,109 @@
+{{- define "main" -}}
+<div class="wrapper list-page">
+    <header class="header">
+        <h1 class="header-title center">{{ .Title }}</h1>
+    </header>
+
+    {{- $allCategories := slice -}}
+    {{- range .Pages -}}
+        {{- range .Params.categories -}}
+            {{- $allCategories = $allCategories | append . -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $allCategories = $allCategories | uniq -}}
+
+    {{ if gt (len $allCategories) 0 }}
+    <div class="blog-filter">
+        <button class="blog-filter-btn active" data-filter="all">Todos</button>
+        {{ range $allCategories }}
+        <button class="blog-filter-btn" data-filter="{{ . }}">{{ . }}</button>
+        {{ end }}
+    </div>
+    {{ end }}
+
+    <main class="page-content" aria-label="Content">
+        {{ range .Pages.ByDate.Reverse }}
+        {{- $cats := "" -}}
+        {{- range .Params.categories -}}{{- $cats = printf "%s|%s" $cats . -}}{{- end -}}
+        <article class="post-item blog-post-item" data-categories="{{ $cats }}">
+            {{ $configDateFormat := .Site.Params.dateFormat | default "2 Jan 2006" }}
+            <time class="post-item-meta" datetime="{{ dateFormat "2006-01-02" .Date }}">
+                {{ time.Format $configDateFormat .Date }}
+            </time>
+            <h4 class="post-item-title">
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h4>
+            {{ if .Params.categories }}
+            <div class="blog-post-tags">
+                {{ range .Params.categories }}
+                <span class="blog-category-tag">{{ . }}</span>
+                {{ end }}
+            </div>
+            {{ end }}
+        </article>
+        {{ end }}
+    </main>
+</div>
+
+<style>
+.blog-filter {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    padding: 0 1.5rem 1.75rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.blog-filter-btn {
+    background: none;
+    border: 1px solid var(--border-color, rgba(127,127,127,.4));
+    border-radius: 20px;
+    padding: .3rem 1rem;
+    cursor: pointer;
+    font-size: .85rem;
+    color: var(--content-text-color);
+    font-family: inherit;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.blog-filter-btn:hover,
+.blog-filter-btn.active {
+    background: var(--link-color, #555);
+    color: #fff;
+    border-color: transparent;
+}
+.blog-post-tags {
+    margin-top: .2rem;
+}
+.blog-category-tag {
+    font-size: .75rem;
+    background: rgba(127,127,127,.12);
+    border-radius: 4px;
+    padding: .15rem .5rem;
+    margin-right: .3rem;
+    color: var(--content-text-color);
+}
+.blog-post-item.hidden {
+    display: none;
+}
+</style>
+
+<script>
+document.querySelectorAll('.blog-filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.blog-filter-btn').forEach(function(b) {
+            b.classList.remove('active');
+        });
+        this.classList.add('active');
+        var filter = this.dataset.filter;
+        document.querySelectorAll('.blog-post-item').forEach(function(post) {
+            if (filter === 'all') {
+                post.classList.remove('hidden');
+            } else {
+                var cats = post.dataset.categories || '';
+                post.classList.toggle('hidden', cats.indexOf(filter) === -1);
+            }
+        });
+    });
+});
+</script>
+{{- end -}}
