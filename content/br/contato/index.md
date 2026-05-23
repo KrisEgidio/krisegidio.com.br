@@ -2,8 +2,8 @@
 title: "Entre em Contato"
 contacts:
   - icon: "email"
-    label: "contato@kris.dev.br"
-    url: "mailto:contato@kris.dev.br"
+    label: "contato@krisegidio.com.br"
+    url: "mailto:contato@krisegidio.com.br"
     description: "E-mail de contato"
   - icon: "github"
     label: "github.com/KrisEgidio"
