@@ -1,9 +1,9 @@
 baseURL = 'https://krisegidio.com.br/'
+title = 'kris.egidio'
+locale = 'pt-BR'
 
 [taxonomies]
   category = "categories"
-locale = 'pt-BR'
-title = 'kris.egidio'
 
 [caches]
   [caches.images]
@@ -93,6 +93,7 @@ url = "https://www.linkedin.com/in/kris-egidio/"
   # the default value is set to 'auto'.
   # You can take a look at layouts/index.html for more information.
   description = "Desenvolvedora de software focada em automação, criando soluções para otimizar processos e impulsionar a inovação."
+  ogimage = "og-image.png"
   mainSections = ['blog']
   toc = true # set to false to disable table of contents 'globally'
   tocOpen = false # set to true to open table of contents by default
