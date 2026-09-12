@@ -1,15 +1,25 @@
 {{ define "main" }}
 <div class="wrapper post">
-    <main class="page-content" aria-label="Content">
+    <main class="page-content" aria-label="Conteúdo">
         <article>
             <header class="header">
+                <p class="project-back"><a href="{{ .Parent.RelPermalink }}">← Todos os projetos</a></p>
                 <h1 class="header-title">
-                    {{ with .Params.emoji }}{{ . }} {{ end }}{{ .Title }}
+                    {{ with .Params.emoji }}<span aria-hidden="true">{{ . }}</span> {{ end }}{{ .Title }}
                 </h1>
+                {{- $meta := slice -}}
+                {{- with .Params.type_label }}{{ $meta = $meta | append . }}{{ end -}}
+                {{- if not .Date.IsZero }}{{ $meta = $meta | append (string .Date.Year) }}{{ end -}}
+                {{ with $meta }}
+                <p class="project-single-meta">{{ delimit . " · " }}</p>
+                {{ end }}
                 {{ with .Params.tags }}
                 <div class="project-tags project-tags--header">
                     {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
                 </div>
+                {{ end }}
+                {{ with .Params.link }}
+                <a class="btn btn-outline project-link" href="{{ . }}" target="_blank" rel="noopener" aria-label="Visitar o site de {{ index (split $.Title " — ") 0 }} (abre em nova aba)">Visitar site</a>
                 {{ end }}
             </header>
             <div class="page-content">

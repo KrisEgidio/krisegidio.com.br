@@ -16,43 +16,54 @@
     {{- partial "header.html" . -}}
     <div class="wrapper">
         {{ partial "bio" . }}
-        <main aria-label="Content">
+        <main aria-label="Conteúdo">
             {{ $projects := where .Site.RegularPages "Section" "projetos" }}
             {{ $projects = $projects.ByDate.Reverse }}
             {{ if gt (len $projects) 0 }}
-            <div class="projects-section">
-                <h3 class="posts-item-note">Projetos recentes</h3>
-                {{ range first 5 $projects }}
-                <div class="post-item project-home-item">
-                    <div>
-                        <h4 class="post-item-title">
-                            <a href="{{ .Permalink }}">{{ with .Params.emoji }}{{ . }} {{ end }}{{ .Title }}</a>
-                        </h4>
-                        {{ with .Params.type_label }}
-                        <p class="project-home-meta">{{ . }}</p>
-                        {{ end }}
-                    </div>
+            <section class="home-section">
+                <div class="home-section-header">
+                    <h2 class="posts-item-note">Projetos recentes</h2>
+                    <a class="see-all-link" href="/projetos/" aria-label="Ver todos os projetos">Ver todos →</a>
                 </div>
-                {{ end }}
-                <p class="see-all-link"><a href="/projetos/">Ver todos os projetos →</a></p>
-            </div>
+                <div class="project-grid">
+                    {{ range first 4 $projects }}
+                    {{ partial "projectCard.html" (dict "page" . "maxTags" 3 "headingLevel" 3) }}
+                    {{ end }}
+                </div>
+            </section>
             {{ end }}
 
-            <div style="margin-top: 2.5rem;"></div>
             {{ $pagesToShow := where .Site.RegularPages "Type" "in" site.Params.mainSections }}
             {{ $posts := $pagesToShow.ByDate.Reverse }}
             {{ if gt (len $posts) 0 }}
-            <h3 class="posts-item-note" aria-label="Recent Posts">{{ T "home.recent_posts" }}</h3>
-            {{ range first 5 $posts }}
-            {{ partial "postCard" . }}
-            {{ end }}
-            {{ if gt (len $posts) 5 }}
-            <p>
-                {{ range $firstSection := (where .Site.Sections "Section" "in" (first 1 (.Site.Params.mainSections))) }}
-                <a href="{{ $firstSection.Permalink }}">{{ T "home.see_all_posts" }}</a>
-                {{ end }}
-            </p>
-            {{ end }}
+            <section class="home-section">
+                <div class="home-section-header">
+                    <h2 class="posts-item-note">{{ T "home.recent_posts" }}</h2>
+                    {{ with site.GetPage (printf "/%s" (index site.Params.mainSections 0)) }}
+                    <a class="see-all-link" href="{{ .RelPermalink }}" aria-label="Ver todas as publicações">Ver todos →</a>
+                    {{ end }}
+                </div>
+                {{ $dateFormat := site.Params.dateFormat | default "2 Jan 2006" }}
+                <div class="post-list">
+                    {{ range first 3 $posts }}
+                    <article class="project-tile post-tile">
+                        <div class="project-tile-top">
+                            <span class="project-tile-type">
+                                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $dateFormat .Date }}</time>
+                                {{- with .Params.categories }} · {{ delimit . ", " }}{{ end -}}
+                            </span>
+                            <svg class="project-tile-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+                        </div>
+                        <h3 class="project-tile-title">
+                            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                        </h3>
+                        {{ with .Description }}
+                        <p class="project-tile-desc">{{ . }}</p>
+                        {{ end }}
+                    </article>
+                    {{ end }}
+                </div>
+            </section>
             {{ end }}
         </main>
     </div>

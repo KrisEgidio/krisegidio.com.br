@@ -1,0 +1,7 @@
+{{- $labels := dict "github" "GitHub" "linkedin" "LinkedIn" -}}
+{{- range . }}
+{{- $label := index $labels (lower .name) | default ((.title | default .name) | title) }}
+<a href="{{ trim .url " " }}" target="_blank" rel="noopener noreferrer me" title="{{ $label }}" aria-label="{{ $label }}">
+    {{ partial "svgs/svgs.html" . }}
+</a>
+{{- end }}

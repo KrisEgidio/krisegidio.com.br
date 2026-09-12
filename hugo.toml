@@ -1,6 +1,8 @@
 baseURL = 'https://krisegidio.com.br/'
-title = 'kris.egidio'
+title = 'Kris Egidio'
 locale = 'pt-BR'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
 
 [taxonomies]
   category = "categories"
@@ -41,8 +43,8 @@ url = "https://www.linkedin.com/in/kris-egidio/"
 		ordered = false # generates <ul> instead of <ol>
 
 [Languages.pt-br]
-  label = "Brazilian"
-  locale = "pt-br"
+  label = "Português (Brasil)"
+  locale = "pt-BR"
   contentDir = "content/br"
   weight = 1
 
@@ -92,8 +94,11 @@ url = "https://www.linkedin.com/in/kris-egidio/"
   # Setting it to 'auto' applies the color scheme based on the visitor's device color preference.If you don't specify anything, ignore this parameter, or leave it blank,
   # the default value is set to 'auto'.
   # You can take a look at layouts/index.html for more information.
+  tagline = "Desenvolvedora de Software & Automação"
   description = "Desenvolvedora de software focada em automação, criando soluções para otimizar processos e impulsionar a inovação."
   ogimage = "og-image.png"
+  # Token do Cloudflare Web Analytics (Painel Cloudflare > Analytics & Logs > Web Analytics). Vazio = sem analytics.
+  cloudflareAnalyticsToken = "9323f03aae9f4c459231c0a0ba106cc0"
   mainSections = ['blog']
   toc = true # set to false to disable table of contents 'globally'
   tocOpen = false # set to true to open table of contents by default
@@ -111,5 +116,5 @@ url = "https://www.linkedin.com/in/kris-egidio/"
   avatar = "kris.jpg" # put the file in assets folder; also ensure that image has same height and width
   # Note: image is not rendered if the resource(avatar image) is not found. No error is displayed.
   intro = "kris.egidio"
-  name = "kris.egidio"
+  name = "Kris Egidio"
   description = "Desenvolvedora de software focada em automação, criando soluções para otimizar processos e impulsionar a inovação."

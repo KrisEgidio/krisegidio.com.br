@@ -1,0 +1,19 @@
+{{- if .IsHome -}}
+{{- $author := site.Params.author -}}
+{{- $sameAs := slice -}}
+{{- range site.Params.socialIcons }}{{ $sameAs = $sameAs | append (trim .url " ") }}{{ end -}}
+{{- $image := "" -}}
+{{- with resources.Get $author.avatar }}{{ $image = (.Fill "400x400 center").Permalink }}{{ end -}}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" $author.name
+  "alternateName" $author.intro
+  "url" site.BaseURL
+  "image" $image
+  "jobTitle" site.Params.tagline
+  "description" site.Params.description
+  "sameAs" $sameAs
+-}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{- end -}}

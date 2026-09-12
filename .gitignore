@@ -12,6 +12,9 @@ _vendor/
 .DS_Store
 Thumbs.db
 
+# Anotações privadas (não versionar)
+docs/analise-portfolio.md
+
 # Editores
 .vscode/
 .idea/

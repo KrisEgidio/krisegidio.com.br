@@ -1,0 +1,30 @@
+{{- /* Card de projeto. Parâmetros: page (obrigatório), maxTags (0 = todas), headingLevel (padrão 3) */ -}}
+{{- $page := .page -}}
+{{- $maxTags := .maxTags | default 0 -}}
+{{- $headingLevel := .headingLevel | default 3 -}}
+{{- $tags := slice -}}
+{{- with $page.Params.tags }}{{ $tags = . }}{{ end -}}
+{{- $meta := slice -}}
+{{- with $page.Params.type_label }}{{ $meta = $meta | append . }}{{ end -}}
+{{- if not $page.Date.IsZero }}{{ $meta = $meta | append (string $page.Date.Year) }}{{ end -}}
+<article class="project-tile">
+    <div class="project-tile-top">
+        <span class="project-tile-icon" aria-hidden="true">{{ $page.Params.emoji | default "📁" }}</span>
+        {{ with $meta }}<span class="project-tile-type">{{ delimit . " · " }}</span>{{ end }}
+        <svg class="project-tile-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+    </div>
+    {{ printf "<h%d class=\"project-tile-title\">" $headingLevel | safeHTML }}
+        <a href="{{ $page.RelPermalink }}">{{ index (split $page.Title " — ") 0 }}</a>
+    {{ printf "</h%d>" $headingLevel | safeHTML }}
+    {{ with $page.Description }}
+    <p class="project-tile-desc">{{ . }}</p>
+    {{ end }}
+    {{ with $tags }}
+    {{ $shown := . }}
+    {{ if and (gt $maxTags 0) (gt (len .) $maxTags) }}{{ $shown = first $maxTags . }}{{ end }}
+    <div class="project-tile-tags">
+        {{ range $shown }}<span class="tag">{{ . }}</span>{{ end }}
+        {{ if gt (len .) (len $shown) }}<span class="tag">+{{ sub (len .) (len $shown) }}</span>{{ end }}
+    </div>
+    {{ end }}
+</article>
