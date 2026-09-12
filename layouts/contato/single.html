@@ -1,12 +1,16 @@
 {{ define "main" }}
 <div class="wrapper contact-page">
-    <main class="page-content" aria-label="Content">
+    <main class="page-content" aria-label="Conteúdo">
         <header class="header">
             <h1 class="header-title">{{ .Title }}</h1>
+            {{ with .Params.intro }}
+            <p class="contact-intro">{{ . }}</p>
+            {{ end }}
         </header>
         <div class="contact-list">
             {{ range .Params.contacts }}
-            <a href="{{ .url }}" class="contact-item" target="_blank" rel="noopener noreferrer me">
+            {{ $external := not (hasPrefix .url "mailto:") }}
+            <a href="{{ .url }}" class="contact-item"{{ if $external }} target="_blank" rel="noopener noreferrer me"{{ end }}>
                 <span class="contact-item-icon">
                     {{ partial "svgs/svgs.html" (dict "name" .icon) }}
                 </span>

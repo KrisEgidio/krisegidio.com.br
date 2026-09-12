@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="wrapper about-page">
-    <main class="page-content" aria-label="Content">
+    <main class="page-content" aria-label="Conteúdo">
 
         <section class="about-profile">
             {{ $photo := resources.Get .Params.photo }}
@@ -63,14 +63,37 @@
             <h2 class="about-section-title">Experiência</h2>
             <div class="timeline">
                 {{ range . }}
-                <div class="timeline-item">
+                {{ if gt (len .roles) 1 }}
+                {{/* Vários cargos na mesma empresa: empresa em destaque e cargos em linha do tempo */}}
+                <div class="timeline-item timeline-group">
                     <div class="timeline-header">
-                        <span class="timeline-role">{{ .role }}</span>
+                        <span class="timeline-company-name">{{ .company }}</span>
                         <span class="timeline-period">{{ .period }}</span>
                     </div>
-                    <span class="timeline-company">{{ .company }}</span>
-                    <p class="timeline-desc">{{ .description }}</p>
+                    <span class="timeline-company">{{ len .roles }} cargos</span>
+                    <ol class="timeline-roles">
+                        {{ range .roles }}
+                        <li class="timeline-role-item">
+                            <div class="timeline-header">
+                                <span class="timeline-role">{{ .role }}</span>
+                                <span class="timeline-period">{{ .period }}</span>
+                            </div>
+                            {{ with .description }}<p class="timeline-desc">{{ . }}</p>{{ end }}
+                        </li>
+                        {{ end }}
+                    </ol>
                 </div>
+                {{ else }}
+                {{ $job := index .roles 0 }}
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-role">{{ $job.role }}</span>
+                        <span class="timeline-period">{{ $job.period | default .period }}</span>
+                    </div>
+                    <span class="timeline-company">{{ .company }}</span>
+                    {{ with $job.description }}<p class="timeline-desc">{{ . }}</p>{{ end }}
+                </div>
+                {{ end }}
                 {{ end }}
             </div>
         </section>

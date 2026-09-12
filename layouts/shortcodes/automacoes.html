@@ -1,0 +1,32 @@
+{{- /* Lista as automações do front matter (automations: [{group, items: [{name, source, description, tech}]}]); tech aceita texto ou lista */ -}}
+{{- with .Page.Params.automations -}}
+<div class="automation-section">
+    {{- range . }}
+    <section class="automation-group">
+        {{- with .group }}
+        <h3 class="automation-group-title">{{ . }}</h3>
+        {{- end }}
+        <div class="automation-grid">
+            {{- range .items }}
+            <div class="automation-item">
+                <h4 class="automation-name">{{ .name }}</h4>
+                {{- with .source }}
+                <span class="automation-source">{{ . }}</span>
+                {{- end }}
+                {{- with .description }}
+                <p class="automation-desc">{{ . }}</p>
+                {{- end }}
+                {{- with .tech }}
+                <div class="automation-tech">
+                    {{- range (cond (reflect.IsSlice .) . (slice .)) }}
+                    <span class="tag">{{ . }}</span>
+                    {{- end }}
+                </div>
+                {{- end }}
+            </div>
+            {{- end }}
+        </div>
+    </section>
+    {{- end }}
+</div>
+{{- end -}}

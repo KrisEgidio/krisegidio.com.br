@@ -92,57 +92,304 @@
     }
 }
 
-// Projects section
-.projects-section {
-    margin-top: 0;
+// Home — projetos recentes e publicações recentes
+.home-section + .home-section {
+    margin-top: 4rem;
+}
+
+// Publicações recentes reutilizam o card dos projetos, um por linha
+.post-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.post-tile {
+    .project-tile-top {
+        margin-bottom: 0.5rem;
+    }
+
+    .project-tile-desc {
+        margin-bottom: 0;
+        -webkit-line-clamp: 2;
+    }
+}
+
+.home-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    .posts-item-note {
+        margin: 0;
+        padding: 0;
+    }
 
     .see-all-link {
-        margin-top: 0.6rem;
+        margin: 0;
         font-size: $small-font-size;
-    }
-}
-
-// Projects recentes — type label
-.project-home-meta {
-    font-size: $small-font-size;
-    color: $gray;
-    margin: 0;
-}
-
-// Project card (list page)
-.project-card {
-    padding: 0.9rem 0;
-
-    &:not(:first-child) {
-        border-top: 1px solid $light;
-    }
-}
-
-.project-card-title {
-    margin: 0 0 0.2rem;
-    font-size: $base-font-size;
-    font-weight: $bold-weight;
-
-    a {
-        color: $black;
+        color: $gray;
         text-decoration: none;
+        white-space: nowrap;
+        transition: color 150ms ease-in;
 
         &:hover {
-            color: $text-link-blue;
+            color: $black;
         }
     }
 }
 
-.project-card-meta {
-    font-size: $small-font-size;
-    color: $gray;
-    margin: 0 0 0.35rem;
+// Projetos recentes — grade de cards
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    @include media-query(600px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
-.project-card-desc {
+.project-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 8px;
+    background-color: rgba(128, 128, 128, 0.03);
+    transition: border-color 150ms ease-in, background-color 150ms ease-in, transform 150ms ease-in;
+
+    &:hover,
+    &:focus-within {
+        border-color: rgba(128, 128, 128, 0.45);
+        background-color: rgba(128, 128, 128, 0.07);
+        transform: translateY(-2px);
+
+        .project-tile-arrow {
+            color: $black;
+            transform: translate(2px, -2px);
+        }
+    }
+}
+
+.project-tile-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.project-tile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 6px;
+    background-color: rgba(128, 128, 128, 0.12);
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.project-tile-type {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: $gray;
+}
+
+.project-tile-arrow {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-left: auto;
+    color: $gray;
+    transition: color 150ms ease-in, transform 150ms ease-in;
+}
+
+.project-tile-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+    font-weight: $bold-weight;
+    line-height: 1.4;
+
+    a {
+        color: $black;
+        text-decoration: none !important;
+
+        // Link cobre o card inteiro
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+    }
+}
+
+.project-tile-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin: 0 0 1rem;
     font-size: $small-font-size;
+    line-height: 1.6;
+}
+
+.project-tile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-tile,
+    .project-tile .project-tile-arrow {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+// Filtro das páginas de listagem (blog e projetos)
+.list-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 1.75rem;
+}
+
+.list-filter-btn {
+    padding: 0.3rem 1rem;
+    border: 1px solid rgba(127, 127, 127, 0.4);
+    border-radius: 20px;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+    &:hover,
+    &.active {
+        background: #555;
+        color: #fff;
+        border-color: transparent;
+    }
+}
+
+// Página do projeto
+.project-back {
+    margin: 0 0 1rem;
+    font-size: $small-font-size;
+
+    a {
+        color: $gray;
+        text-decoration: none;
+
+        &:hover {
+            color: $black;
+        }
+    }
+}
+
+.project-single-meta {
+    margin: 0.4rem 0 0;
+    font-size: $small-font-size;
+    color: $gray;
+}
+
+.project-link {
+    margin-top: 1.1rem;
+}
+
+// Automações dentro de um projeto (shortcode automacoes)
+.page-content .automation-section {
+    margin: 1.5rem 0 2rem;
+}
+
+.page-content .automation-group + .automation-group {
+    margin-top: 1.75rem;
+}
+
+.page-content .automation-group-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: $bold-weight;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $gray;
+}
+
+.automation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    @include media-query(600px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.automation-item {
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 8px;
+    background-color: rgba(128, 128, 128, 0.03);
+}
+
+.page-content .automation-name {
     margin: 0;
-    line-height: 1.65;
+    font-size: 0.95rem;
+    font-weight: $bold-weight;
+    line-height: 1.4;
+    color: $black;
+}
+
+.automation-source {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: $gray;
+}
+
+.page-content .automation-desc {
+    margin: 0.5rem 0 0;
+    font-size: $small-font-size;
+    line-height: 1.6;
+}
+
+.automation-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+}
+
+.page-content .automation-name,
+.project-tile .project-tile-title {
+    letter-spacing: normal;
+}
+
+.page-content .project-tile .project-tile-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.home-section-header h2.posts-item-note {
+    font-size: 1.17em;
+}
+
+.contact-intro {
+    margin: 0;
+    font-size: $small-font-size;
+    line-height: 1.7;
+    color: inherit;
+    opacity: 0.85;
 }
 
 // Extras list (about page)
@@ -381,6 +628,59 @@
     line-height: 1.7;
 }
 
+// Experiência — vários cargos na mesma empresa
+.timeline-company-name {
+    font-weight: $bold-weight;
+    color: $black;
+}
+
+.timeline-roles {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+
+.timeline-role-item {
+    position: relative;
+    margin: 0;
+    padding: 0 0 1.4rem 1.6rem;
+
+    // Linha ligando um cargo ao próximo
+    &::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: calc(0.6rem + 13px);
+        bottom: calc(-0.6rem + 4px);
+        width: 1px;
+        background-color: rgba(128, 128, 128, 0.35);
+    }
+
+    // Marcador do cargo (o mais recente fica em destaque)
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.6rem;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background-color: rgba(128, 128, 128, 0.55);
+    }
+
+    &:first-child::after {
+        background-color: $black;
+    }
+
+    &:last-child {
+        padding-bottom: 0;
+
+        &::before {
+            display: none;
+        }
+    }
+}
+
 // Dark mode overrides
 @mixin custom-dark-mode {
     .tag {
@@ -399,18 +699,29 @@
         }
     }
 
-    .project-card {
-        &:not(:first-child) { border-color: $dark-light; }
-    }
-
     .contact-item {
         border-color: $dark-light;
         &:hover { border-color: rgba(128, 128, 128, 0.3); }
     }
     .contact-item-info strong { color: $dark-white; }
-    .project-home-meta { color: $dark-gray; }
-    .project-card-title a { color: $dark-white; }
-    .project-card-meta { color: $dark-gray; }
+    .home-section-header .see-all-link {
+        color: $dark-gray;
+        &:hover { color: $dark-white; }
+    }
+    .project-tile-type,
+    .project-tile-arrow { color: $dark-gray; }
+    .project-tile:hover .project-tile-arrow,
+    .project-tile:focus-within .project-tile-arrow { color: $dark-white; }
+    .project-tile-title a { color: $dark-white; }
+
+    .project-single-meta { color: $dark-gray; }
+    .page-content .automation-name { color: $dark-white; }
+    .page-content .automation-group-title,
+    .automation-source { color: $dark-gray; }
+    .project-back a {
+        color: $dark-gray;
+        &:hover { color: $dark-white; }
+    }
 
     .about-section {
         & + & { border-color: $dark-light; }
@@ -425,9 +736,11 @@
         color: $dark-text-base-color;
     }
 
-    .timeline-role { color: $dark-white; }
+    .timeline-role,
+    .timeline-company-name { color: $dark-white; }
     .timeline-period,
     .timeline-company { color: $dark-gray; }
+    .timeline-role-item:first-child::after { background-color: $dark-white; }
 }
 
 @media (prefers-color-scheme: dark) {
